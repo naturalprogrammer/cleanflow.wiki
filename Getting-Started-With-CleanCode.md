@@ -12,6 +12,14 @@ Welcome to Getting Started With CleanCode! Let's say we want to code _order crea
 
 ## Diagram the flow
 
-The first step will be to create a BPMN diagram for the requirement above. So, draw a diagram as below using [some BPMN tool](https://camunda.com/download/modeler/):
+The first step will be to create a BPMN diagram. So, draw a diagram as below using [some BPMN tool](https://camunda.com/download/modeler/):
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
+
+If you're new to drawing BPMN diagrams, it's really easy -- refer to this video.
+
+> You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, in contrast to PBMN tools that support long lived flows and user tasks.
+
+## Create a Java project
+
+...
