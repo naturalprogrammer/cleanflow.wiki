@@ -16,10 +16,10 @@ The first step will be to create a BPMN diagram. So, draw a diagram as below usi
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
 
-If you're new to drawing BPMN diagrams, it's really easy -- refer to this video.
+It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Events_. If you're new to drawing BPMN diagrams, it's really easy -- refer to this video.
 
 > You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, in contrast to PBMN tools that support long lived flows and user tasks.
 
 ## Create a Java project
 
-...
+Now that
