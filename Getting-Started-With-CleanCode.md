@@ -1,7 +1,7 @@
-Welcome to Getting Started With CleanCode! Let's say we want to code _order creation_:
+Welcome to Getting Started With CleanCode! Let's say we want to code an _order creation_ function, with the following logic:
 
 * A customer orders a product
-* We validate the given data, e.g whether the given product-id is valid
+* We validate the given data, e.g. whether the given product-id is valid
 * We check if the product is shippable to customer's address, and reject order if not
 * We check if the customer has an active credit card, and reject order if not
 * We process payment
