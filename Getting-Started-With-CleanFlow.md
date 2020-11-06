@@ -22,7 +22,7 @@ It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Ev
 
 ## Create a Java project
 
-Next, let's create a simple Java project -- say a maven project. Name that as `quickflow-demo`, and set group and artifact ids as `com.naturalprogrammer.cleanflow` and `cleanflow-demo` respectively.
+Next, let's create a simple Java project -- say a maven project. Name that as `cleanflow-demo`, and set group and artifact ids as `com.naturalprogrammer.cleanflow` and `cleanflow-demo` respectively.
 
 Then, create a package named `com.naturalprogrammer.cleanflow.demo`. Create an `OrderCreationService` class in that. We'll be coding our logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram.
 
