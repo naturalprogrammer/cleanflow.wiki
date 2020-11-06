@@ -1,4 +1,4 @@
-Welcome to Getting Started With CleanCode! Let's say we want to code an _order creation_ function, with the following logic:
+Welcome to Getting Started With CleanFlow! Let's say we want to code an _order creation_ function, with the following logic:
 
 * A customer orders a product
 * We validate the given data, e.g. whether the given product-id is valid
@@ -16,10 +16,14 @@ The first step will be to create a BPMN diagram. So, draw a diagram as below usi
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
 
-It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Events_. If you're new to drawing BPMN diagrams, it's really easy -- refer to this video.
+It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Events_. If you're new to drawing BPMN diagrams, it's really easy -- refer to the video version.
 
 > You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, in contrast to PBMN tools that support long lived flows and user tasks.
 
 ## Create a Java project
 
-Now that
+Next, let's create a simple Java project -- say a maven project. Name that as `quickflow-demo`, and set group and artifact ids as `com.naturalprogrammer.cleanflow` and `cleanflow-demo` respectively.
+
+Then, create a package named `com.naturalprogrammer.cleanflow.demo`. Create an `OrderCreationService` class in that. We'll be coding our logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram.
+
+So, save the diagram into the resources folder.
