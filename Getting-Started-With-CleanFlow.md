@@ -26,4 +26,6 @@ Next, let's create a simple Java project -- say a maven project. Name that as `c
 
 Then, create a package named `com.naturalprogrammer.cleanflow.demo`. Create an `OrderCreationService` class in that. We'll be coding our logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram.
 
-So, save the diagram into the resources folder.
+So, save the diagram as `create-order.bpmn` into the `resources` folder.
+
+
