@@ -214,7 +214,7 @@ class Customer {
 
 ## Associate methods with nodes
 
-Nodes of the diagram can be associated with methods in the service that'll be executed when the flow reached the node.
+Nodes of the diagram can be associated with methods in the service that'll be executed when the flow reaches the node.
 
 Let's begin with the first task, "Validate form." Select the node in your drawing tool, and set its Id as `validateForm`:
 
@@ -226,25 +226,48 @@ Then, code a `validateForm` method in OrderCreationService, as below:
 
         log.info("Validating {}", orderCreationForm);
 
-        if (orderCreationForm.getProductId() == null) {
+        if (orderCreationForm.productId == null) {
             log.info("No product chosen");
             throw new IllegalArgumentException("No product chosen");
         }
 
         Customer customer = getCurrentlyLoggedInCustomer();
-        Product product = getProductById(orderCreationForm.getProductId());
+        Product product = getProductById(orderCreationForm.productId);
 
-        return Arrays.asList(customer, product);
+        return List.of(customer, product);
     }
 
     private Customer getCurrentlyLoggedInCustomer() {
 
         Customer customer = new Customer();
         customer.id = 34;
-        log.info("Logged in customer: {} " + customer);
+        log.info("Logged in customer: {} ", customer);
 
         return customer;
     }
+
+    private Product getProductById(Integer productId) {
+
+        Product product = new Product();
+        product.id = productId;
+        return product;
+    }
 ```
+Notice that `validateForm` not only validates the input data, but also returns the `customer` and `product` objects, so that they could be used later in the flow. The `@Returns({"customer", "product"})` annotation tells ClearFlow to store those in a Map.
+
+If there's a single value to return, you don't need to wrap that in a list.
+
+Next, let's move to the "Product shippable to customer's address?" gateway. Set its Id as `productShippableToCustomerAddress`, and code the corresponding method in OrderCreationService, as below:
+
+``` java
+    private Random random = new Random();
+
+    private String productShippableToCustomerAddress(Customer customer, Product product) {
+        String shippable = random.nextBoolean() ? "YES" : "NO";
+        log.info("Shippable: {}", shippable);
+        return shippable;
+    }
+```
+Note that the method returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow.
 
  
