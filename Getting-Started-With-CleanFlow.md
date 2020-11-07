@@ -1,4 +1,10 @@
-Welcome to Getting Started With CleanFlow! Let's say we want to code an _order creation_ service, with the following functionality:
+Welcome to Getting Started With CleanFlow!
+
+## Prerequisites
+Although CleanFlow can be used in a project having Java 8 or higher, in this guide we've used Java 14.
+
+## Requirements
+Let's say we want to code an _order creation_ service, with the following functionality:
 
 * A customer orders a product
 * We validate the given data, e.g. whether the given product_id is valid
@@ -10,22 +16,19 @@ Welcome to Getting Started With CleanFlow! Let's say we want to code an _order c
 * If yes, we create the order!
 * Otherwise, we reject the order
 
-## Requirements
-Although CleanFlow can be used in a project having Java 8 or higher, in this guide we've used Java 14.
-
 ## Diagram the flow
 
-So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/):
+So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/). If you're new to drawing BPMN diagrams, it's really easy — refer to [our video version](http://www.example.com).
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
 
-It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Events_. If you're new to drawing BPMN diagrams, it's really easy -- refer to [our video version](http://www.example.com).
+It basically contains a _Start Event_ and a few _Tasks_, _XoR Gateways_ and _End Events_.
 
-> You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, in contrast to BPMN tools that support features like long lived flows and user tasks.
+> You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, as opposed to BPMN tools that support features like long lived flows and user tasks.
 
 ## Create a Java project
 
-Next, let's create a simple Java project -- say a maven project. Name that as `cleanflow-demo`. Set _group_ and _artifact_ as `com.naturalprogrammer.cleanflow` and `cleanflow-demo`, lets' say.
+Next, let's create a Java project -- say a simple maven project. Name that as `cleanflow-demo`. Yoy can set any _group_ and _artifact_ names — `com.naturalprogrammer.cleanflow` and `cleanflow-demo` lets' say.
 
 Then, create a package, say `com.naturalprogrammer.cleanflow.demo`, and create an `OrderCreationService` class in that. We'll be coding the order logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram, hooking some straightforward methods into its nodes.
 
