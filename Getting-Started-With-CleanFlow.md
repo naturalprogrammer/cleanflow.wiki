@@ -1,30 +1,33 @@
-Welcome to Getting Started With CleanFlow! Let's say we want to code an _order creation_ function, with the following logic:
+Welcome to Getting Started With CleanFlow! Let's say we want to code an _order creation_ service, with the following functionality:
 
 * A customer orders a product
-* We validate the given data, e.g. whether the given product-id is valid
-* We check if the product is shippable to customer's address, and reject order if not
-* We check if the customer has an active credit card, and reject order if not
+* We validate the given data, e.g. whether the given product_id is valid
+* We check if the product is shippable to customer's address, and reject the order if not
+* We check if the customer has an active credit card, and reject the order if not
 * We process payment
-* If payment processing succeeds, we create order!
+* If payment processing succeeds, we create the order!
 * Otherwise, we check if customer is eligible for Cash on Delivery
-* If yes, we create order!
+* If yes, we create the order!
 * Otherwise, we reject the order
+
+## Requirements
+Although CleanFlow can be used in a project having Java 8 or higher, in this guide we've used Java 14.
 
 ## Diagram the flow
 
-The first step will be to create a BPMN diagram. So, draw a diagram as below using [some BPMN tool](https://camunda.com/download/modeler/):
+So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/):
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
 
-It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Events_. If you're new to drawing BPMN diagrams, it's really easy -- refer to the video version.
+It basically contains a _Start Event_, a few _Tasks_, _XoR Gateways_ and _End Events_. If you're new to drawing BPMN diagrams, it's really easy -- refer to [our video version](http://www.example.com).
 
-> You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, in contrast to PBMN tools that support long lived flows and user tasks.
+> You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, in contrast to BPMN tools that support features like long lived flows and user tasks.
 
 ## Create a Java project
 
-Next, let's create a simple Java project -- say a maven project. Name that as `cleanflow-demo`, and set group and artifact ids as `com.naturalprogrammer.cleanflow` and `cleanflow-demo` respectively.
+Next, let's create a simple Java project -- say a maven project. Name that as `cleanflow-demo`. Set _group_ and _artifact_ as `com.naturalprogrammer.cleanflow` and `cleanflow-demo`, lets' say.
 
-Then, create a package named `com.naturalprogrammer.cleanflow.demo`. Create an `OrderCreationService` class in that. We'll be coding our logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram.
+Then, create a package, say `com.naturalprogrammer.cleanflow.demo`, and create an `OrderCreationService` class in that. We'll be coding the order logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram, hooking some straightforward methods into its nodes.
 
 So, save the diagram as `create-order.bpmn` into the `resources` folder.
 
@@ -143,9 +146,9 @@ Above `createOrder` receives some parameters, executes our flow, and then return
 
 1. `OrderCreationForm` and `OrderResource` are our business POJOs, which we'll define soon.
 1. `CleanFlow.execute` receives the following parameters:
- * classpath of the diagram
- * a reference to `this` service
- * a map of input variables
+  * classpath of the diagram
+  * a reference to `this` service
+  * a map of input variables
 1. It then parses the diagram if not already parsed, and executes it
 1. After executing, it returns a map that contains all the input and any processed variables
 1. In our case, we'd have processed an `orderResource` variable, which we return from the method
