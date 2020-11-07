@@ -48,7 +48,7 @@ Add the following to pom.xml
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>0.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+            <version>1.0.1</version>
         </dependency>
     </dependencies>
 ```
@@ -66,7 +66,7 @@ To be able to do some logging, let's as well add logback to the `dependencies`:
 </dependency>
 ```
 
-So, the final pom.xml would look line this:
+So, pom.xml now would look line this:
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -108,12 +108,10 @@ So, the final pom.xml would look line this:
     </dependencies>
 
 </project>
-
 ```
 
 If you're using Gradle, add the equivalent Gradle dependencies.
 ## Code OrderCreationService
-
 
 In the OrderCreationService, first add SLF4J logger, and then create a public method that'll execute our diagram:
 ``` java
@@ -133,14 +131,13 @@ public class OrderCreationService {
 
         log.info("Creating order {}", orderCreationForm);
         OrderResource resource = (OrderResource) CleanFlow
-                .execute("clean-flows/create-order.bpmn", this,
+                .execute("create-order.bpmn", this,
                         Map.of("orderCreationForm", orderCreationForm))
                 .get("orderResource");
 
         log.info("Created order {}", resource);
         return resource;
     }
-
 }
 ```
 Above `createOrder` receives some parameters, executes our flow, and then returns the created order. Points to note:
@@ -253,6 +250,7 @@ Then, code a `validateForm` method in OrderCreationService, as below:
         return product;
     }
 ```
+
 Notice that `validateForm` takes an `orderCreationForm` parameter. ClearFlow picks such parameters from the map (actually a copy of the map) that you supplied originally. Also notice that `validateForm` not only validates the input data, but also returns the `customer` and `product` objects, so that they could be used later in the flow. The `@Returns({"customer", "product"})` annotation tells ClearFlow to store those for later use, in the same map.
 
 If there's a single value to return, you don't need to wrap that in a list.
@@ -285,11 +283,12 @@ Next, let's move to the "Product shippable to customer's address?" gateway. Set 
         return shippable;
     }
 ```
+
 Note that the method
 1. Takes two parameters, namely `customer` and `product`. ClearFlows supplies those from a previously stored value.
-1. returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow.
+1. Returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow.
 
-Associating methods to other nodes is quite similar; those methods would look as below:
+Associating methods to other nodes is quite similar; those would look as below:
 
 ``` java
     private String customerHasAnActiveCreditCard(Customer customer) {
@@ -341,10 +340,22 @@ Associating methods to other nodes is quite similar; those methods would look as
     }
 
     private void reject(String message) {
-        log.info("Error: {}", message);
-        throw new RuntimeException(message);
+        log.error("Error: {}", message);
     }
 ```
+
 ## Code the main method
 
-Let's now code the main method, as below.
+Finally, to be able to test the flow, add a `main` method, say to OrderCreationService:
+
+``` java
+    public static void main(String[] args) {
+
+        OrderCreationForm form = new OrderCreationForm();
+        form.productId = 56;
+
+        new OrderCreationService().createOrder(form);
+    }
+```
+
+Run it now, and see how CleanFlow works!
