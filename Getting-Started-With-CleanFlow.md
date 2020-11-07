@@ -111,7 +111,7 @@ If you're using Gradle, add the equivalent Gradle dependencies.
 ## Code OrderCreationService
 
 
-In the OrderCreationService, first add slf4j logger, and then create a public method that'll execute our diagram:
+In the OrderCreationService, first add SLF4J logger, and then create a public method that'll execute our diagram:
 ``` java
 package com.naturalprogrammer.cleanflow.demo;
 
@@ -139,5 +139,46 @@ public class OrderCreationService {
 
 }
 ```
-Above createOrder would receive a form, execute our flow, and then return the created Order. Points to note:
-1. 
+Above `createOrder` receives some parameters, executes our flow, and then returns the created order. Points to note:
+
+1. `OrderCreationForm` and `OrderResource` are our business POJOs, which we'll define soon.
+1. `CleanFlow.execute` receives the following parameters:
+ * classpath of the diagram
+ * a reference to `this` service
+ * a map of input variables
+1. It then parses the diagram if not already parsed, and executes it
+1. After executing, it returns a map that contains all the input and any processed variables
+1. In our case, we'd have processed an `orderResource` variable, which we return from the method
+
+Of course you'd have many questions -- please hold on and everything will be clear as we progress.
+
+## Creating Business POJOs
+
+Define these business POJOs, say in the same `OrderCreationService`:
+```
+class OrderCreationForm {
+    public Integer productId;
+}
+
+class OrderResource {
+    public Integer customerId;
+    public Integer productId;
+}
+
+class Product {
+    public Integer id;
+}
+
+class Customer {
+    public Integer id;
+}
+```
+
+
+
+
+
+
+1. Nodes of the diagram can be associated with methods in the service (which we'll see soon
+
+ 
