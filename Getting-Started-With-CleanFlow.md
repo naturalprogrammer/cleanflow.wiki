@@ -1,7 +1,7 @@
 Welcome to Getting Started With CleanFlow!
 
 ## Prerequisites
-Although CleanFlow can be used in a project having Java 8 or higher, in this guide we've used Java 14.
+CleanFlow can be used in projects using Java 8 or higher. In this guide we've used Java 14.
 
 ## Requirements
 Let's say we want to code an _order creation_ service, with the following functionality:
@@ -18,11 +18,9 @@ Let's say we want to code an _order creation_ service, with the following functi
 
 ## Diagram the flow
 
-So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/). If you're new to drawing BPMN diagrams, it's really easy — refer to [our video version](http://www.example.com).
+So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/). If you're new to drawing BPMN diagrams, it's really intuitive — e.g. you just need to drag and connect on the canvas a **Start Event**, a few **Task**s, **_XoR Gateway**s_ and **_End Event**s_.
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
-
-It basically contains a _Start Event_ and a few _Tasks_, _XoR Gateways_ and _End Events_.
 
 > You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, as opposed to BPMN tools that support features like long lived flows and user tasks.
 
