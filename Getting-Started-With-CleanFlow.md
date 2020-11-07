@@ -28,4 +28,26 @@ Then, create a package named `com.naturalprogrammer.cleanflow.demo`. Create an `
 
 So, save the diagram as `create-order.bpmn` into the `resources` folder.
 
+## Add cleanflow maven dependency
+
+Add the following to pom.xml
+
+```
+<repositories>
+    <repository>
+        <id>naturalprogrammer</id>
+        <url>https://naturalprogrammer.github.io/mvn-repository</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    ...
+    <dependency>
+        <groupId>com.naturalprogrammer.cleanflow</groupId>
+        <artifactId>cleanflow</artifactId>
+        <version>0.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+    </dependency>
+
+<dependencies>
+```
 
