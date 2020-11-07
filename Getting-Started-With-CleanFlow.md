@@ -131,13 +131,13 @@ public class OrderCreationService {
 
     public OrderResource createOrder(OrderCreationForm orderCreationForm) {
 
-        log.info("Creating order " + orderCreationForm);
+        log.info("Creating order {}", orderCreationForm);
         OrderResource resource = (OrderResource) CleanFlow
                 .execute("clean-flows/create-order.bpmn", this,
                         Map.of("orderCreationForm", orderCreationForm))
                 .get("orderResource");
 
-        log.info("Created order " + resource);
+        log.info("Created order {}", resource);
         return resource;
     }
 
@@ -161,28 +161,89 @@ Of course you'd have many questions -- please hold on and everything will be cle
 Define these business POJOs, say in the same `OrderCreationService`:
 ```
 class OrderCreationForm {
+    
     public Integer productId;
+
+    @Override
+    public String toString() {
+        return "OrderCreationForm{" +
+                "productId=" + productId +
+                '}';
+    }
 }
 
 class OrderResource {
+    
     public Integer customerId;
     public Integer productId;
+
+    @Override
+    public String toString() {
+        return "OrderResource{" +
+                "customerId=" + customerId +
+                ", productId=" + productId +
+                '}';
+    }
 }
 
 class Product {
+    
     public Integer id;
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "id=" + id +
+                '}';
+    }
 }
 
 class Customer {
+    
     public Integer id;
+    
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "id=" + id +
+                '}';
+    }
 }
 ```
 
+## Code methods for nodes
 
+Nodes of the diagram can be associated with methods in the service that'll be executed when the flow reached the node.
 
+Let's begin with the first task, "Validate form." Select the node in your drawing tool, and set its Id as `validateForm`:
 
+Then, code a `validateForm` method in OrderCreationService, as below:
 
+``` java
+    @Returns({"customer", "product"})
+    private List<?> validateForm(OrderCreationForm orderCreationForm) {
 
-1. Nodes of the diagram can be associated with methods in the service (which we'll see soon
+        log.info("Validating {}", orderCreationForm);
+
+        if (orderCreationForm.getProductId() == null) {
+            log.info("No product chosen");
+            throw new IllegalArgumentException("No product chosen");
+        }
+
+        Customer customer = getCurrentlyLoggedInCustomer();
+        Product product = getProductById(orderCreationForm.getProductId());
+
+        return Arrays.asList(customer, product);
+    }
+
+    private Customer getCurrentlyLoggedInCustomer() {
+
+        Customer customer = new Customer();
+        customer.id = 34;
+        log.info("Logged in customer: {} " + customer);
+
+        return customer;
+    }
+```
 
  
