@@ -159,7 +159,8 @@ Of course you'd have many questions -- please hold on and everything will be cle
 ## Creating Business POJOs
 
 Define these business POJOs, say in the same `OrderCreationService`:
-```
+
+``` java
 class OrderCreationForm {
     
     public Integer productId;
@@ -211,7 +212,7 @@ class Customer {
 }
 ```
 
-## Code methods for nodes
+## Associate methods with nodes
 
 Nodes of the diagram can be associated with methods in the service that'll be executed when the flow reached the node.
 
