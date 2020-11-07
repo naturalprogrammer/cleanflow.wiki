@@ -18,7 +18,7 @@ Let's say we want to code an _order creation_ service, with the following functi
 
 ## Diagram the flow
 
-So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/). If you're new to drawing BPMN diagrams, it's really intuitive — e.g. you just need to drag and connect on the canvas a **Start Event**, a few **Task**s, **_XoR Gateway**s_ and **_End Event**s_.
+So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/). If you're new to drawing BPMN diagrams, it's really intuitive — e.g. you just need to drag and connect on the canvas a **Start Event**, a few **Task**s, **XoR Gateway**s and **End Event**s.
 
 ![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
 
