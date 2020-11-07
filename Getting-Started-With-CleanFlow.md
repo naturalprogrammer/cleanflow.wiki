@@ -33,21 +33,111 @@ So, save the diagram as `create-order.bpmn` into the `resources` folder.
 Add the following to pom.xml
 
 ```
-<repositories>
-    <repository>
-        <id>naturalprogrammer</id>
-        <url>https://naturalprogrammer.github.io/mvn-repository</url>
-    </repository>
-</repositories>
+    <repositories>
+        <repository>
+            <id>naturalprogrammer</id>
+            <url>https://naturalprogrammer.github.io/mvn-repository</url>
+        </repository>
+    </repositories>
 
-<dependencies>
-    ...
-    <dependency>
-        <groupId>com.naturalprogrammer.cleanflow</groupId>
-        <artifactId>cleanflow</artifactId>
-        <version>0.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
-    </dependency>
-
-<dependencies>
+    <dependencies>
+        <dependency>
+            <groupId>com.naturalprogrammer.cleanflow</groupId>
+            <artifactId>cleanflow</artifactId>
+            <version>0.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+        </dependency>
+    </dependencies>
+```
+To be able to do some logging, let's as well add logback to the `dependencies`:
+```
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-core</artifactId>
+    <version>1.2.3</version>
+</dependency>
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-classic</artifactId>
+    <version>1.2.3</version>
+</dependency>
 ```
 
+So, the final pom.xml would look line this:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.naturalprogrammer.cleanflow</groupId>
+    <artifactId>cleanflow-demo</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <repositories>
+        <repository>
+            <id>naturalprogrammer</id>
+            <url>https://naturalprogrammer.github.io/mvn-repository</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        
+        <dependency>
+            <groupId>com.naturalprogrammer.cleanflow</groupId>
+            <artifactId>cleanflow</artifactId>
+            <version>0.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+        </dependency>
+
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
+            <version>1.2.3</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.2.3</version>
+        </dependency>
+        
+    </dependencies>
+
+</project>
+
+```
+
+If you're using Gradle, add the equivalent Gradle dependencies.
+## Code OrderCreationService
+
+
+In the OrderCreationService, first add slf4j logger, and then create a public method that'll execute our diagram:
+``` java
+package com.naturalprogrammer.cleanflow.demo;
+
+import com.naturalprogrammer.cleanflow.CleanFlow;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.Map;
+
+public class OrderCreationService {
+
+    private static final Logger log = LoggerFactory.getLogger(OrderCreationService.class);
+
+    public OrderResource createOrder(OrderCreationForm orderCreationForm) {
+
+        log.info("Creating order " + orderCreationForm);
+        OrderResource resource = (OrderResource) CleanFlow
+                .execute("clean-flows/create-order.bpmn", this,
+                        Map.of("orderCreationForm", orderCreationForm))
+                .get("orderResource");
+
+        log.info("Created order " + resource);
+        return resource;
+    }
+
+}
+```
+Above createOrder would receive a form, execute our flow, and then return the created Order. Points to note:
+1. 
