@@ -26,7 +26,7 @@ So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/dow
 
 ## Create a Java project
 
-Next, let's create a Java project -- say a simple maven project. Name that as `cleanflow-demo`. Yoy can set any _group_ and _artifact_ names — `com.naturalprogrammer.cleanflow` and `cleanflow-demo` lets' say.
+Next, let's create a Java project -- say a simple maven project. Name that as `cleanflow-demo`. You can set any _group_ and _artifact_ names — `com.naturalprogrammer.cleanflow` and `cleanflow-demo` lets' say.
 
 Then, create a package, say `com.naturalprogrammer.cleanflow.demo`, and create an `OrderCreationService` class in that. We'll be coding the order logic in this service. But instead of coding the control-flow manually, we'll just execute our diagram, hooking some straightforward methods into its nodes.
 
@@ -36,7 +36,7 @@ So, save the diagram as `create-order.bpmn` into the `resources` folder.
 
 Add the following to pom.xml
 
-```
+``` xml
     <repositories>
         <repository>
             <id>naturalprogrammer</id>
@@ -53,7 +53,7 @@ Add the following to pom.xml
     </dependencies>
 ```
 To be able to do some logging, let's as well add logback to the `dependencies`:
-```
+``` xml
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-core</artifactId>
@@ -67,7 +67,7 @@ To be able to do some logging, let's as well add logback to the `dependencies`:
 ```
 
 So, the final pom.xml would look line this:
-```
+``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -253,9 +253,26 @@ Then, code a `validateForm` method in OrderCreationService, as below:
         return product;
     }
 ```
-Notice that `validateForm` not only validates the input data, but also returns the `customer` and `product` objects, so that they could be used later in the flow. The `@Returns({"customer", "product"})` annotation tells ClearFlow to store those in a Map.
+Notice that `validateForm` takes an `orderCreationForm` parameter. ClearFlow picks such parameters from the map (actually a copy of the map) that you supplied originally. Also notice that `validateForm` not only validates the input data, but also returns the `customer` and `product` objects, so that they could be used later in the flow. The `@Returns({"customer", "product"})` annotation tells ClearFlow to store those for later use, in the same map.
 
 If there's a single value to return, you don't need to wrap that in a list.
+
+For ClearFlow to be able to read parameter names, add the following to the pom.xml:
+
+``` xml
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <compilerArgument>-parameters</compilerArgument>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
 
 Next, let's move to the "Product shippable to customer's address?" gateway. Set its Id as `productShippableToCustomerAddress`, and code the corresponding method in OrderCreationService, as below:
 
@@ -268,6 +285,66 @@ Next, let's move to the "Product shippable to customer's address?" gateway. Set 
         return shippable;
     }
 ```
-Note that the method returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow.
+Note that the method
+1. Takes two parameters, namely `customer` and `product`. ClearFlows supplies those from a previously stored value.
+1. returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow.
 
- 
+Associating methods to other nodes is quite similar; those methods would look as below:
+
+``` java
+    private String customerHasAnActiveCreditCard(Customer customer) {
+        String hasCreditCard = random.nextBoolean() ? "YES" : "NO";
+        log.info("Customer has active credit card: {}", hasCreditCard);
+        return hasCreditCard;
+    }
+
+    private void rejectProductNotShippable(Product product) {
+        reject("product " + product.id + " is not shippable to your address");
+    }
+
+    private void rejectNoActiveCard(Product product) {
+        reject("Please add an active card");
+    }
+
+    @Returns("paymentSucceeded")
+    private boolean processPayment(Customer customer, Product product) {
+        boolean succeeded = random.nextBoolean();
+        log.info("Payment succeeded: {}", succeeded);
+        return succeeded;
+    }
+
+    private String isPaymentSucceeded(boolean paymentSucceeded) {
+        String succeeded = paymentSucceeded ? "YES" : "NO";
+        log.info("Payment succeeded: {}", succeeded);
+        return succeeded;
+    }
+
+    private String isCustomerEligibleForCoD(Customer customer) {
+        String eligible = random.nextBoolean() ? "YES" : "NO";
+        log.info("Eligible for CoD: {}", eligible);
+        return eligible;
+    }
+
+    @Returns("orderResource")
+    private OrderResource createOrderSuccessfully(Customer customer, Product product) {
+
+        OrderResource resource = new OrderResource();
+        resource.customerId = customer.id;
+        resource.productId = product.id;
+        log.info(resource.toString());
+
+        return resource;
+    }
+
+    private void rejectPaymentProcessingFailed() {
+        reject("Payment processing failed");
+    }
+
+    private void reject(String message) {
+        log.info("Error: {}", message);
+        throw new RuntimeException(message);
+    }
+```
+## Code the main method
+
+Let's now code the main method, as below.
