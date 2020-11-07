@@ -1,7 +1,8 @@
 Welcome to Getting Started With CleanFlow!
 
-## Prerequisites
 CleanFlow can be used in projects using Java 8 or higher. In this guide we've used Java 14.
+
+If you're in a hurry, complete source code is available at https://github.com/naturalprogrammer/cleanflow-demo.
 
 ## Requirements
 Let's say we want to code an _order creation_ service, with the following functionality:
@@ -66,7 +67,7 @@ To be able to do some logging, let's as well add logback to the `dependencies`:
 </dependency>
 ```
 
-So, pom.xml now would look line this:
+So, pom.xml now would look like this:
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -214,6 +215,8 @@ class Customer {
 Nodes of the diagram can be associated with methods in the service that'll be executed when the flow reaches the node.
 
 Let's begin with the first task, "Validate form." Select the node in your drawing tool, and set its Id as `validateForm`:
+
+![Setting Id of Validate Form task](https://github.com/naturalprogrammer/cleanflow/raw/master/src/test/resources/clean-flows/validate-form.png)
 
 Then, code a `validateForm` method in OrderCreationService, as below:
 
