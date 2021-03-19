@@ -38,18 +38,12 @@ So, save the diagram as `create-order.bpmn` into the `resources` folder.
 Add the following to pom.xml
 
 ``` xml
-    <repositories>
-        <repository>
-            <id>naturalprogrammer</id>
-            <url>https://naturalprogrammer.github.io/mvn-repository</url>
-        </repository>
-    </repositories>
 
     <dependencies>
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.0.1</version>
+            <version>1.1.0</version>
         </dependency>
     </dependencies>
 ```
@@ -79,19 +73,12 @@ So, pom.xml now would look like this:
     <artifactId>cleanflow-demo</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <repositories>
-        <repository>
-            <id>naturalprogrammer</id>
-            <url>https://naturalprogrammer.github.io/mvn-repository</url>
-        </repository>
-    </repositories>
-
     <dependencies>
         
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>0.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+            <version>1.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
         </dependency>
 
         <dependency>
