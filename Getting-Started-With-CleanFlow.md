@@ -78,7 +78,7 @@ So, pom.xml now would look like this:
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.1.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+            <version>1.2.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
         </dependency>
 
         <dependency>
