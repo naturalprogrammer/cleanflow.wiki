@@ -276,11 +276,12 @@ Next, let's move to the "Product shippable to customer's address?" gateway. Set 
 
 Note that the method
 1. Takes two parameters, namely `customer` and `product`. ClearFlows supplies those from a previously stored value.
-1. Returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow.
+1. Returns a String. ClearFlow matches that with the `name` property of the outgoing connectors from the gateway, and thus determines the path to follow. (Note: From 1.2.0 onward, you can return a boolean/Boolean as well. `true` will match `YES` and `TRUE`, whereas `false` will match `NO` and `FALSE`. `null` won't match anything)
 
 Associating methods to other nodes is quite similar; those would look as below:
 
 ``` java
+    // Note: From 1.2.0 onward, you can return a boolean as well. See above for how it's matched
     private String customerHasAnActiveCreditCard(Customer customer) {
         String hasCreditCard = random.nextBoolean() ? "YES" : "NO";
         log.info("Customer has active credit card: {}", hasCreditCard);
