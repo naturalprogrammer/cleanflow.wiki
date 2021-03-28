@@ -21,7 +21,7 @@ Let's say we want to code an _order creation_ service, with the following functi
 
 So, draw a BPMN diagram as below, using [some BPMN tool](https://camunda.com/download/modeler/). If you're new to drawing BPMN diagrams, it's really intuitive — e.g. you just need to drag and connect on the canvas a **Start Event**, a few **Task**s, **XoR Gateway**s and **End Event**s.
 
-![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/master/src/test/resources/clean-flows/create-order.png)
+![https://raw.githubusercontent.com/naturalprogrammer/cleanflow/1.3.0/src/test/resources/clean-flows/create-order.png](https://raw.githubusercontent.com/naturalprogrammer/cleanflow/1.3.0/src/test/resources/clean-flows/create-order.png)
 
 > You may be wondering if CleanFlow is a BPMN tool. It's not. CleanFlow is just a _short-lived_ control-flow executor, as opposed to BPMN tools that support features like long lived flows and user tasks.
 
@@ -43,7 +43,7 @@ Add the following to pom.xml
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.2.0</version>
+            <version>1.3.0</version>
         </dependency>
     </dependencies>
 ```
@@ -78,7 +78,7 @@ So, pom.xml now would look like this:
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.2.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+            <version>1.3.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
         </dependency>
 
         <dependency>
