@@ -43,7 +43,7 @@ Add the following to pom.xml
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.1.0</version>
+            <version>1.2.0</version>
         </dependency>
     </dependencies>
 ```
