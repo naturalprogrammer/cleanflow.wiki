@@ -1,8 +1,8 @@
 Welcome to Getting Started With CleanFlow!
 
-CleanFlow can be used in projects using Java 8 or higher. In this guide we've used Java 14.
+CleanFlow can be used in projects using Java 8 or higher. In this guide we've used Java 17.
 
-If you're in a hurry, complete source code is available at https://github.com/naturalprogrammer/cleanflow-demo.
+If you're in a hurry, complete source code for this guide is available at https://github.com/naturalprogrammer/cleanflow-demo.
 
 ## Requirements
 Let's say we want to code an _order creation_ service, with the following functionality:
@@ -43,7 +43,7 @@ Add the following to pom.xml
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.3.0</version>
+            <version>1.4.0</version>
         </dependency>
     </dependencies>
 ```
@@ -52,12 +52,12 @@ To be able to do some logging, let's as well add logback to the `dependencies`:
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-core</artifactId>
-    <version>1.2.3</version>
+    <version>1.2.7</version>
 </dependency>
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-classic</artifactId>
-    <version>1.2.3</version>
+    <version>1.2.7</version>
 </dependency>
 ```
 
@@ -78,19 +78,19 @@ So, pom.xml now would look like this:
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.3.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+            <version>1.4.0</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
         </dependency>
 
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-core</artifactId>
-            <version>1.2.3</version>
+            <version>1.2.7</version>
         </dependency>
         
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.2.3</version>
+            <version>1.2.7</version>
         </dependency>
         
     </dependencies>
@@ -99,9 +99,26 @@ So, pom.xml now would look like this:
 ```
 
 If you're using Gradle, add the equivalent Gradle dependencies.
-## Code OrderCreationService
 
-In the OrderCreationService, first add SLF4J logger, and then create a public method that'll execute our diagram:
+## Code order creation service
+
+Next step would be to create a sevice that'd have
+
+1. a method to start execution of the BPMN diagram
+1. methods corresponding to the nodes of the diagram (will be called when the execution reaches a node)
+
+There are two ways to create such a sevice.
+
+1. Have a stateful service (e.g. a prototype Spring bean), or
+1. Have a stateless service (e.g. a singleton Spring bean).
+
+Stateful services keep the interim variables as instance variables. So, you must create a new instance of such service for each execution. [StatefulOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatefulOrderCreator.java) is an example of such a service.
+
+Stateless services keep the interim variables in a map, per execution. So, stateless services can be singleton, shared among executions. [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) is an example of such a service.
+
+Stateful services are easy and clean to code. So, we'd recommend using stateful services. However in this guide, we'd code a stateless service, so that how to maintain and pass the state in nstateless services is clear to you.  
+
+So, create a `StatelessOrderCreator`, add SLF4J logger, and then create a public method that'll execute our diagram:
 ``` java
 package com.naturalprogrammer.cleanflow.demo;
 
@@ -111,9 +128,9 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Map;
 
-public class OrderCreationService {
+public class StatelessOrderCreator {
 
-    private static final Logger log = LoggerFactory.getLogger(OrderCreationService.class);
+    private static final Logger log = LoggerFactory.getLogger(StatelessOrderCreator.class);
 
     public OrderResource createOrder(OrderCreationForm orderCreationForm) {
 
@@ -143,7 +160,7 @@ Of course you'd have many questions -- please hold on and everything will be cle
 
 ## Creating Business POJOs
 
-Define these business POJOs, say in the same `OrderCreationService`:
+Define these business POJOs:
 
 ``` java
 class OrderCreationForm {
@@ -350,3 +367,7 @@ Finally, to be able to test the flow, add a `main` method, say to OrderCreationS
 ```
 
 Run it now, and see how CleanFlow works!
+
+### Note
+
+As we mentioned earlier, here we had a taste of CleanFlow features using a stateless service. However, coding a stateful service is usually simpler and recommended. You could see the [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) and [StatefulOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatefulOrderCreator.java) classes for examples of both patterns.
