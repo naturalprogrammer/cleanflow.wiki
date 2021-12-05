@@ -107,16 +107,16 @@ Next step would be to create a sevice that'd have
 1. a method to start execution of the BPMN diagram
 1. methods corresponding to the nodes of the diagram (will be called when the execution reaches a node)
 
-There are two ways to create such a sevice.
+Such a service can be coded either as a
 
-1. Have a stateful service (e.g. a prototype Spring bean), or
-1. Have a stateless service (e.g. a singleton Spring bean).
+1. Stateful service (e.g. a prototype Spring bean), or
+1. Stateless service (e.g. a singleton Spring bean).
 
 Stateful services keep the interim variables as instance variables. So, you must create a new instance of such service for each execution. [StatefulOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatefulOrderCreator.java) is an example of such a service.
 
-Stateless services keep the interim variables in a map, per execution. So, stateless services can be singleton, shared among executions. [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) is an example of such a service.
+Stateless services keep the interim variables in a map per execution. So, stateless services can be singleton, shared among executions. [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) is an example of such a service.
 
-Stateful services are easy and clean to code. So, we'd recommend using stateful services. However in this guide, we'd code a stateless service, so that how to maintain and pass the state in nstateless services is clear to you.  
+Stateful services are easy and clean to code. So, we'd recommend using stateful services. However, in this guide, we'd code a stateless service, so that, how to maintain and pass the state in nstateless services is clear to you.  
 
 So, create a `StatelessOrderCreator`, add SLF4J logger, and then create a public method that'll execute our diagram:
 ``` java
@@ -368,6 +368,6 @@ Finally, to be able to test the flow, add a `main` method, say to OrderCreationS
 
 Run it now, and see how CleanFlow works!
 
-### Note
+## Note
 
-As we mentioned earlier, here we had a taste of CleanFlow features using a stateless service. However, coding a stateful service is usually simpler and recommended. You could see the [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) and [StatefulOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatefulOrderCreator.java) classes for examples of both patterns.
+As we mentioned earlier, here we had a taste of CleanFlow features using a stateless service. However, coding a stateful service is usually simpler and recommended. See [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) and [StatefulOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatefulOrderCreator.java) as examples of both patterns.
