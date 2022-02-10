@@ -222,7 +222,7 @@ Let's begin with the first task, "Validate form." Select the node in your drawin
 
 ![Setting Id of Validate Form task](https://github.com/naturalprogrammer/cleanflow/raw/master/src/test/resources/clean-flows/validate-form.png)
 
-> Note: The Id could contain dashes, and when mapping to a java method, anything from the dash is stripped. E.g., you could also have set the Id as  validateForm-foo. This feature helps you mapping multiple nodes to the same java method.
+> Note: The Id could contain dashes, and when mapping to a java method, anything from the dash is stripped. E.g., you could also have set the Id as  `validateForm-foo`. This feature helps you _mapping multiple nodes to the same java method_.
 
 Then, code a `validateForm` method in OrderCreationService, as below:
 
