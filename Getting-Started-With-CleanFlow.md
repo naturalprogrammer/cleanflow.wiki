@@ -43,7 +43,7 @@ Add the following to pom.xml
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.5.3</version>
+            <version>1.5.4</version>
         </dependency>
     </dependencies>
 ```
@@ -78,7 +78,7 @@ So, pom.xml now would look like this:
         <dependency>
             <groupId>com.naturalprogrammer.cleanflow</groupId>
             <artifactId>cleanflow</artifactId>
-            <version>1.5.3</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
+            <version>1.5.4</version> <!-- See https://github.com/naturalprogrammer/cleanflow/releases for latest release -->
         </dependency>
 
         <dependency>
@@ -157,6 +157,13 @@ Above `createOrder` receives some parameters, executes our flow, and then return
 1. In our case, we'd have processed an `orderResource` variable, which we return from the method
 
 Of course you'd have many questions -- please hold on and everything will be clear as we progress.
+
+_Note_: Instead of `CleanFlow.execute("create-order.bpmn", this ...`, you could also first parse the flow and then execute it:
+```java
+    CleanFlow flow = CleanFlowParser.parse("create-order.bpmn", StatelessOrderCreator.class);
+    OrderResource resource = (OrderResource) flow.execute(this, Map.of("orderCreationForm", orderCreationForm)) ...;
+```
+So, you could do the parsing once, when the application satrts, into an instance variable. That will ensure early failure if there's be any parsing errors as described [here](https://github.com/naturalprogrammer/cleanflow/releases/tag/1.5.4). 
 
 ## Creating Business POJOs
 
