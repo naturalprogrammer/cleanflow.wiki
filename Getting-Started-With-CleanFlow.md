@@ -116,7 +116,7 @@ Stateful services keep the interim variables as instance variables. So, you must
 
 Stateless services keep the interim variables in a map per execution. So, stateless services can be singleton, shared among executions. [StatelessOrderCreator](https://github.com/naturalprogrammer/cleanflow-demo/blob/master/src/main/java/com/naturalprogrammer/cleanflow/demo/StatelessOrderCreator.java) is an example of such a service.
 
-Stateful services are easy and clean to code. So, we'd recommend using stateful services. However, in this guide, we'd code a stateless service, so that, how to maintain and pass the state in nstateless services is clear to you.  
+Stateful services are easy and clean to code. So, _we'd recommend using stateful services_. However, in this guide, we'd code a stateless service, so that, how to maintain and pass the state in nstateless services is clear to you.  
 
 So, create a `StatelessOrderCreator`, add SLF4J logger, and then create a public method that'll execute our diagram:
 ``` java
