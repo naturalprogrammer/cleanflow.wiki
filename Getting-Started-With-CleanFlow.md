@@ -52,12 +52,12 @@ To be able to do some logging, let's as well add logback to the `dependencies`:
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-core</artifactId>
-    <version>1.2.7</version>
+    <version>1.2.11</version>
 </dependency>
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-classic</artifactId>
-    <version>1.2.7</version>
+    <version>1.2.11</version>
 </dependency>
 ```
 
@@ -84,13 +84,13 @@ So, pom.xml now would look like this:
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-core</artifactId>
-            <version>1.2.7</version>
+            <version>1.2.11</version>
         </dependency>
         
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.2.7</version>
+            <version>1.2.11</version>
         </dependency>
         
     </dependencies>
